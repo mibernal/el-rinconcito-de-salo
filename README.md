@@ -77,7 +77,7 @@ La ruta base (`/el-rinconcito-de-salo/`) se detecta sola, así que también func
 - Las 14 fotos de `public/productos/*.webp` son fotos libres de derechos (casi todas CC0, una CC BY 2.0) buscadas en StockSnap, rawpixel, Flickr y Wikimedia Commons. Autor, licencia y enlace de cada una están en `src/data/creditos-fotos.json` y se muestran en la página **/creditos/** (enlazada en el pie de página).
 - Son fotos **de referencia**: cuando tengan fotos propias de los productos, súbanlas desde el panel y quiten esa entrada de `creditos-fotos.json`.
 - Los precios son **aproximados** al mercado colombiano (diciembre 2026), tomando como referencia productos similares de marcas masivas en droguerías y tiendas en línea.
-- En Supabase se aplican con `supabase/actualizaciones-2026-12-fotos-y-precios.sql` (pegarlo una vez en *SQL Editor* y tocar *Run*). Mientras no se ejecute, la página sigue mostrando los precios e ilustraciones anteriores.
+- En Supabase se aplicaron el 6 de diciembre de 2026 con `supabase/actualizaciones-2026-12-fotos-y-precios.sql` (el precio del bálsamo labial se dejó en $3.000, como estaba en el panel).
 
 ## Navegación
 

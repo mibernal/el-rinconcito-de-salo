@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FotoProducto from './FotoProducto.astro';
+import Icon from './Icon.astro';
+import { CATEGORIAS, type Categoria } from '../lib/categorias';
+import { url } from '../lib/utils';
+
+interface Props {
+  productos: CollectionEntry<'productos'>[];
+}
+
+const { productos } = Astro.props;
+const colores = ['tile-rosa', 'tile-menta', 'tile-lavanda', 'tile-durazno', 'tile-rosa'];
+
+const categorias = (Object.entries(CATEGORIAS) as [Categoria, string][])
+  .map(([id, nombre]) => {
+    const deCategoria = productos.filter((p) => p.data.categoria === id);
+    const portada = deCategoria.find((p) => p.data.disponible) ?? deCategoria[0];
+    return { id, nombre, cantidad: deCategoria.length, imagen: portada?.data.imagen };
+  })
+  .filter((c) => c.cantidad > 0);
+---
+
+<section id="categorias" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6" aria-labelledby="titulo-categorias">
+  <h2 id="titulo-categorias" class="text-3xl font-semibold sm:text-4xl">Compra por categoría</h2>
+  <ul
+    class="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible sm:px-0"
+    role="list"
+  >
+    {
+      categorias.map((c, i) => (
+        <li class="w-[38%] shrink-0 snap-start sm:w-auto">
+          <a href={url(`categoria/${c.id}/`)} class="group block rounded-tile focus-visible:outline-offset-4">
+            <div class:list={[colores[i % colores.length], 'aspect-square overflow-hidden rounded-tile']}>
+              {c.imagen && (
+                <FotoProducto
+                  imagen={c.imagen}
+                  ancho={220}
+                  class="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              )}
+            </div>
+            <p class="mt-2 flex items-center justify-between gap-1 px-1 font-semibold">
+              <span>{c.nombre}</span>
+              <Icon nombre="adelante" size={18} class="text-fucsia transition-transform group-hover:translate-x-0.5" />
+            </p>
+            <p class="px-1 text-sm text-tinta-suave">
+              {c.cantidad} {c.cantidad === 1 ? 'producto' : 'productos'}
+            </p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

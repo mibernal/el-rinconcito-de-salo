@@ -29,6 +29,12 @@ const { producto, todos } = Astro.props;
 const { id, data } = producto;
 const categoria = CATEGORIAS[data.categoria];
 
+// Anterior / siguiente dentro de la misma categoría (da la vuelta al llegar al final)
+const hermanos = todos.filter((p) => p.data.categoria === data.categoria);
+const posicion = hermanos.findIndex((p) => p.id === id);
+const anterior = hermanos.length > 2 ? hermanos[(posicion - 1 + hermanos.length) % hermanos.length] : undefined;
+const siguiente = hermanos.length > 1 ? hermanos[(posicion + 1) % hermanos.length] : undefined;
+
 // "También te puede gustar": misma categoría primero, luego el resto
 const relacionados = [
   ...todos.filter((p) => p.id !== id && p.data.categoria === data.categoria && p.data.disponible),
@@ -58,17 +64,19 @@ const jsonLd = {
     <nav aria-label="Ruta" class="text-sm">
       <ol class="flex flex-wrap items-center gap-1 text-tinta-suave">
         <li>
-          <a href={url('#catalogo')} class="inline-flex items-center gap-1 rounded-full py-1 pr-2 hover:text-fucsia-oscuro">
+          <a href={url('#catalogo')} class="inline-flex items-center gap-1 rounded-full py-1 pr-1 hover:text-fucsia-oscuro">
             <Icon nombre="atras" size={18} />
             Catálogo
           </a>
         </li>
         <li aria-hidden="true">/</li>
         <li>
-          <a href={url(`?categoria=${data.categoria}#catalogo`)} class="rounded-full px-1 py-1 hover:text-fucsia-oscuro">
+          <a href={url(`categoria/${data.categoria}/`)} class="rounded-full px-1 py-1 hover:text-fucsia-oscuro">
             {categoria}
           </a>
         </li>
+        <li aria-hidden="true" class="hidden sm:block">/</li>
+        <li aria-current="page" class="hidden px-1 font-medium text-tinta sm:block">{data.nombre}</li>
       </ol>
     </nav>
 
@@ -176,9 +184,37 @@ const jsonLd = {
       </div>
     </article>
 
+    <nav aria-label={`Más productos de ${categoria}`} class="mt-12 flex flex-wrap items-stretch gap-3 border-y-2 border-dashed border-pincel py-4">
+      {
+        anterior && (
+          <a href={url(`producto/${anterior.id}/`)} rel="prev" class="group flex min-w-0 flex-1 items-center gap-2 rounded-2xl px-3 py-2 hover:bg-pincel">
+            <Icon nombre="atras" class="shrink-0 text-fucsia" />
+            <span class="min-w-0">
+              <span class="block text-sm text-tinta-suave">Anterior</span>
+              <span class="block truncate font-medium">{anterior.data.nombre}</span>
+            </span>
+          </a>
+        )
+      }
+      <a href={url(`categoria/${data.categoria}/`)} class="btn btn-borde order-last w-full sm:order-none sm:w-auto sm:self-center">
+        Ver todo en {categoria}
+      </a>
+      {
+        siguiente && (
+          <a href={url(`producto/${siguiente.id}/`)} rel="next" class="group flex min-w-0 flex-1 items-center justify-end gap-2 rounded-2xl px-3 py-2 text-right hover:bg-pincel">
+            <span class="min-w-0">
+              <span class="block text-sm text-tinta-suave">Siguiente</span>
+              <span class="block truncate font-medium">{siguiente.data.nombre}</span>
+            </span>
+            <Icon nombre="adelante" class="shrink-0 text-fucsia" />
+          </a>
+        )
+      }
+    </nav>
+
     {
       relacionados.length > 0 && (
-        <section class="mt-20" aria-labelledby="relacionados">
+        <section class="mt-14" aria-labelledby="relacionados">
           <h2 id="relacionados" class="text-3xl font-semibold">También te puede gustar</h2>
           <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4" role="list">
             {relacionados.map((p) => <ProductCard producto={p} />)}

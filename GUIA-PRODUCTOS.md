@@ -34,7 +34,7 @@ Esta guía es para quien maneja la tienda día a día. No hace falta saber progr
 | Nombre | Como lo verán los clientes | `Mascarilla de coco` |
 | Categoría | Mascarillas, Cuidado facial, Labios, Maquillaje o Accesorios | Mascarillas |
 | Color de fondo | Rosa, Menta, Lavanda o Durazno (el color detrás de la foto) | Menta |
-| Precio | En pesos, **sin puntos ni signo $** | `6000` |
+| Precio | En pesos, **sin puntos ni signo $**. Los de ejemplo son aproximados: ajústalos a lo que pagas más tu ganancia | `6000` |
 | Precio antes | Solo si está en oferta: el precio anterior, más alto. Si no, déjalo vacío | `7000` |
 | Unidades en stock | Cuántas tienes. Si no quieres llevar la cuenta, déjalo **vacío** | `10` |
 | Etiqueta | Nuevo, Favorito, Oferta o Sin etiqueta | Nuevo |
@@ -54,6 +54,7 @@ El enlace del producto se crea solo a partir del nombre (por ejemplo `/producto/
 - El producto **centrado** y ocupando casi toda la foto.
 - Formatos: **JPG, PNG o WebP**, máximo **2 MB**. El panel la achica sola antes de subirla, así que una foto normal del celular sirve.
 - Si es una foto de internet, que sea del fabricante o de la marca, nunca de otra tienda.
+- Las fotos que trae la tienda ahora son **de referencia** (fotos libres de internet). Lo ideal es reemplazarlas por fotos de los productos reales: así el cliente ve exactamente lo que va a recibir.
 
 Para **cambiar la foto** de un producto: *Editar* → *Cambiar foto* → *Guardar producto*.
 

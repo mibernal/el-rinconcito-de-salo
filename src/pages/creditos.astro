@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import creditos from '../data/creditos-fotos.json';
+import { url } from '../lib/utils';
+
+const nombreFuente = (f: string) =>
+  f.replace('openverse/', '').replace(/^commons$/, 'Wikimedia Commons').replace(/^stocksnap$/, 'StockSnap').replace(/^rawpixel$/, 'rawpixel').replace(/^openverse$/, 'Flickr');
+const licencia = (l: string) => (/^cc0/i.test(l) ? 'CC0 (dominio público)' : l.replace(/^by(-sa)?/i, (m) => `CC ${m.toUpperCase()}`));
+---
+
+<Layout titulo="Créditos de las fotos" descripcion="Origen y licencia de las fotos usadas en el catálogo.">
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <h1 class="text-4xl font-semibold">Créditos de las fotos</h1>
+    <p class="mt-3 text-tinta-suave">
+      Las fotos del catálogo son de referencia y tienen licencias libres que permiten usarlas en esta página. Gracias a
+      sus autores. Algunas fueron recortadas y reducidas para la página.
+    </p>
+    <ul class="mt-8 divide-y-2 divide-dashed divide-pincel" role="list">
+      {
+        creditos.map((c) => (
+          <li class="flex items-center gap-4 py-4">
+            <img src={url(`productos/${c.producto}.webp`)} alt="" width="64" height="64" loading="lazy" class="size-16 shrink-0 rounded-2xl object-cover" />
+            <div class="min-w-0 text-sm">
+              <p class="font-medium text-tinta">
+                <a href={url(`producto/${c.producto}/`)} class="hover:text-fucsia-oscuro hover:underline">{c.producto.replace(/-/g, ' ')}</a>
+              </p>
+              <p class="text-tinta-suave">
+                {c.autor && c.autor !== 'Desconocido' ? `Foto de ${c.autor}` : 'Foto'} · {nombreFuente(c.fuente)} ·{' '}
+                {c.licenciaUrl ? (
+                  <a href={c.licenciaUrl} rel="license noopener" target="_blank" class="underline">{licencia(c.licencia)}</a>
+                ) : (
+                  licencia(c.licencia)
+                )}
+                {c.pagina && (
+                  <>
+                    {' · '}
+                    <a href={c.pagina} target="_blank" rel="noopener" class="underline">Ver original</a>
+                  </>
+                )}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>

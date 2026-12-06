@@ -12,6 +12,11 @@ export function imagenProducto(archivo: string): string {
   return url(`productos/${archivo}`);
 }
 
+/** true si la imagen es una ilustración (SVG): se muestra completa con margen; las fotos llenan el recuadro. */
+export function esIlustracion(archivo: string): boolean {
+  return /\.svg(\?|$)/i.test(archivo);
+}
+
 const pesos = new Intl.NumberFormat('es-CO', {
   style: 'currency',
   currency: 'COP',

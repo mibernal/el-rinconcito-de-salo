@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
 import Bolsita from '../components/cart/Bolsita.tsx';
 import { tienda } from '../config';
 import { imagenProducto, url } from '../lib/utils';
@@ -77,6 +78,15 @@ const catalogo = Object.fromEntries(
     </main>
     <Footer />
     <Bolsita client:only="preact" />
+    <a
+      href="#contenido"
+      data-arriba
+      aria-label="Volver arriba"
+      class="fixed bottom-6 right-6 z-30 hidden size-12 place-items-center rounded-full bg-white text-tinta opacity-0 shadow-[inset_0_0_0_2px_var(--color-tinta),0_3px_0_var(--color-tinta)] transition-opacity duration-300 hover:bg-pincel md:grid"
+      tabindex="-1"
+    >
+      <Icon nombre="arriba" size={24} />
+    </a>
     <script type="application/json" id="catalogo-bolsita" set:html={JSON.stringify(catalogo).replace(/</g, '\\u003c')} />
 
     <script>
@@ -88,6 +98,23 @@ const catalogo = Object.fromEntries(
         if (datos) sincronizarConCatalogo(JSON.parse(datos) as Record<string, ProductoCatalogo>);
       } catch {
         /* si falla, la bolsita queda como estaba */
+      }
+
+      // Botón "volver arriba": aparece al bajar un poco
+      const arriba = document.querySelector<HTMLAnchorElement>('[data-arriba]');
+      if (arriba) {
+        const actualizar = () => {
+          const ver = scrollY > 900;
+          arriba.style.opacity = ver ? '1' : '0';
+          arriba.style.pointerEvents = ver ? 'auto' : 'none';
+          arriba.tabIndex = ver ? 0 : -1;
+        };
+        addEventListener('scroll', actualizar, { passive: true });
+        actualizar();
+        arriba.addEventListener('click', (e) => {
+          e.preventDefault();
+          scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
       }
 
       // Botones "Agregar" del HTML estático (tarjetas y página de producto)

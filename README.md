@@ -72,6 +72,19 @@ npm run preview   # sirve dist/ para probar la versión final
 
 La ruta base (`/el-rinconcito-de-salo/`) se detecta sola, así que también funciona con dominio propio.
 
+## Fotos y precios de ejemplo
+
+- Las 14 fotos de `public/productos/*.webp` son fotos libres de derechos (casi todas CC0, una CC BY 2.0) buscadas en StockSnap, rawpixel, Flickr y Wikimedia Commons. Autor, licencia y enlace de cada una están en `src/data/creditos-fotos.json` y se muestran en la página **/creditos/** (enlazada en el pie de página).
+- Son fotos **de referencia**: cuando tengan fotos propias de los productos, súbanlas desde el panel y quiten esa entrada de `creditos-fotos.json`.
+- Los precios son **aproximados** al mercado colombiano (diciembre 2026), tomando como referencia productos similares de marcas masivas en droguerías y tiendas en línea.
+- En Supabase se aplican con `supabase/actualizaciones-2026-12-fotos-y-precios.sql` (pegarlo una vez en *SQL Editor* y tocar *Run*). Mientras no se ejecute, la página sigue mostrando los precios e ilustraciones anteriores.
+
+## Navegación
+
+- Menú en celular (botón ☰) con secciones y categorías; lupa en el encabezado que lleva al buscador.
+- Sección "Compra por categoría" en la portada y una página por categoría: `/categoria/mascarillas/`, `/categoria/cuidado-facial/`, `/categoria/labios/`, `/categoria/maquillaje/`, `/categoria/accesorios/`.
+- Filtros del catálogo fijos al bajar, migas de pan, anterior/siguiente en cada producto, pie de página con enlaces y botón "volver arriba" en escritorio.
+
 ## Supabase
 
 Estado actual: **activo**. Migración y productos de ejemplo cargados, registro público cerrado y dos administradores (`elrinconcitodesalo@gmail.com` y `miguelangelbernal1991@gmail.com`).
@@ -124,11 +137,12 @@ src/
   lib/pedidos.ts            ← registra pedidos (crear_pedido)
   lib/cart.ts               ← bolsita (nanostores; se valida y se sincroniza con el catálogo)
   lib/whatsapp.ts           ← mensajes de WhatsApp
-  lib/categorias.ts         ← categorías
+  lib/categorias.ts         ← categorías y su descripción
+  data/creditos-fotos.json  ← autor y licencia de cada foto
   components/               ← secciones de la página
   components/cart/          ← bolsita (Preact)
   components/admin/         ← panel de administración (Preact + supabase-js)
-  pages/                    ← portada, producto/[id], admin, 404, robots.txt
+  pages/                    ← portada, producto/[id], categoria/[id], creditos, admin, 404, robots.txt
 supabase/
   migrations/  seed.sql  functions/publicar/
 public/

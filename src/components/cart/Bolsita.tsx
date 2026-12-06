@@ -15,7 +15,7 @@ import {
   vaciar,
 } from '../../lib/cart';
 import { tienda } from '../../config';
-import { formatoPrecio, url } from '../../lib/utils';
+import { esIlustracion, formatoPrecio, url } from '../../lib/utils';
 import { nuevoCodigoPedido, registrarPedido } from '../../lib/pedidos';
 import { enlaceWhatsApp, mensajePedido } from '../../lib/whatsapp';
 import { Icono } from './Icono';
@@ -145,7 +145,7 @@ export default function Bolsita() {
               {items.map((item) => (
                 <li key={item.id} class="flex gap-3 py-4">
                   <div class={`tile-${item.color ?? 'rosa'} size-20 shrink-0 rounded-2xl p-1`}>
-                    <img src={item.imagen} alt="" width={72} height={72} class="size-full object-contain" />
+                    <img src={item.imagen} alt="" width={72} height={72} class={`size-full ${esIlustracion(item.imagen) ? 'object-contain' : 'rounded-xl object-cover'}`} />
                   </div>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-start justify-between gap-2">

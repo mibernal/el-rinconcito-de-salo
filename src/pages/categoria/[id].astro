@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { CATEGORIAS, DESCRIPCION_CATEGORIA, type Categoria } from '../../lib/categorias';
+import { url } from '../../lib/utils';
+import { enlaceWhatsApp, mensajeSaludo } from '../../lib/whatsapp';
+
+export const getStaticPaths = (() =>
+  Object.keys(CATEGORIAS).map((id) => ({ params: { id } }))) satisfies GetStaticPaths;
+
+const id = Astro.params.id as Categoria;
+const nombre = CATEGORIAS[id];
+const todos = await getCollection('productos');
+const productos = todos
+  .filter((p) => p.data.categoria === id)
+  .sort((a, b) => Number(b.data.disponible) - Number(a.data.disponible) || a.data.orden - b.data.orden);
+const conteo = (c: string) => todos.filter((p) => p.data.categoria === c).length;
+---
+
+<Layout titulo={nombre} descripcion={DESCRIPCION_CATEGORIA[id]}>
+  <div class="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10">
+    <nav aria-label="Ruta" class="text-sm">
+      <ol class="flex flex-wrap items-center gap-1 text-tinta-suave">
+        <li><a href={url()} class="rounded-full py-1 pr-1 hover:text-fucsia-oscuro">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={url('#catalogo')} class="rounded-full px-1 py-1 hover:text-fucsia-oscuro">Catálogo</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="px-1 font-medium text-tinta">{nombre}</li>
+      </ol>
+    </nav>
+
+    <h1 class="mt-4 text-4xl font-semibold sm:text-5xl">{nombre}</h1>
+    <p class="mt-2 max-w-prose text-tinta-suave">{DESCRIPCION_CATEGORIA[id]}</p>
+
+    <nav aria-label="Otras categorías" class="sticky top-18 z-20 -mx-4 mt-6 bg-nube/95 px-4 py-3 backdrop-blur-md sm:mx-0 sm:px-0">
+      <ul class="flex gap-2 overflow-x-auto [scrollbar-width:none]">
+        <li class="shrink-0">
+          <a
+            href={url('#catalogo')}
+            class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-[inset_0_0_0_2px_var(--color-pincel)] hover:bg-pincel"
+          >
+            Todo <span class="text-sm tabular-nums opacity-60">{todos.length}</span>
+          </a>
+        </li>
+        {
+          Object.entries(CATEGORIAS)
+            .filter(([c]) => conteo(c) > 0)
+            .map(([c, n]) => (
+              <li class="shrink-0">
+                <a
+                  href={url(`categoria/${c}/`)}
+                  aria-current={c === id ? 'page' : undefined}
+                  class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-[inset_0_0_0_2px_var(--color-pincel)] hover:bg-pincel aria-[current=page]:bg-tinta aria-[current=page]:text-white aria-[current=page]:shadow-none"
+                >
+                  {n} <span class="text-sm tabular-nums opacity-60">{conteo(c)}</span>
+                </a>
+              </li>
+            ))
+        }
+      </ul>
+    </nav>
+
+    {
+      productos.length > 0 ? (
+        <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4" role="list">
+          {productos.map((p) => <ProductCard producto={p} />)}
+        </ul>
+      ) : (
+        <div class="mx-auto mt-10 max-w-md rounded-tile bg-rosa px-6 py-10 text-center">
+          <p class="text-xl font-semibold">Pronto habrá productos aquí</p>
+          <p class="mt-2 text-tinta-suave">Mientras tanto, pregúntanos por WhatsApp lo que buscas.</p>
+          <a href={enlaceWhatsApp(mensajeSaludo())} target="_blank" rel="noopener" class="btn btn-fucsia mt-5">
+            <Icon nombre="chat" /> Preguntar
+          </a>
+        </div>
+      )
+    }
+  </div>
+</Layout>
